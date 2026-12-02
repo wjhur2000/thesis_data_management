@@ -1,0 +1,21 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22.13.0"
+
+[dev]
+  command = "npm run dev:vite"
+  targetPort = 5173
+  port = 8888
+  autoLaunch = false
+
+[[edge_functions]]
+  function = "password-gate"
+  path = "/*"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
